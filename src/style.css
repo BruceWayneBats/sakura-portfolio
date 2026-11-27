@@ -368,8 +368,8 @@ main,
   display: none;
   justify-self: end;
   position: relative;
-  width: 44px;
-  height: 34px;
+  width: 46px;
+  height: 40px;
   border: 1px solid var(--line);
   border-radius: 2px;
   transition: border-color 0.3s, background 0.3s;
@@ -383,10 +383,10 @@ main,
   transition: transform 0.4s var(--ease), background 0.3s;
 }
 .nav__toggle span:first-child {
-  top: 13px;
+  top: 16px;
 }
 .nav__toggle span:last-child {
-  top: 19px;
+  top: 22px;
 }
 .nav__toggle[aria-expanded='true'] {
   border-color: var(--blossom);
