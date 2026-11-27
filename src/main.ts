@@ -377,6 +377,41 @@ copyBtn?.addEventListener('click', async () => {
   }, 1900)
 })
 
+/* ─────────────────────────── mobile menu ─────────────────────────── */
+const navToggle = document.querySelector<HTMLButtonElement>('.nav__toggle')
+const menu = document.getElementById('menu')
+const setMenu = (open: boolean) => {
+  if (!menu || !navToggle) return
+  menu.classList.toggle('is-open', open)
+  navToggle.setAttribute('aria-expanded', String(open))
+  navToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню')
+  if (lenis) open ? lenis.stop() : lenis.start()
+  document.documentElement.classList.toggle('menu-open', open)
+}
+navToggle?.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-expanded') !== 'true'))
+menu?.querySelectorAll('a').forEach((a) => {
+  a.addEventListener('click', () => {
+    setMenu(false)
+    const id = a.getAttribute('href')
+    const target = id ? document.querySelector<HTMLElement>(id) : null
+    if (!target) return
+    // Lenis ignores scrollTo while stopped, so wait one frame for start().
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (lenis) lenis.scrollTo(target, { offset: -40, duration: 1.4 })
+        else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      })
+    })
+  })
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false)
+})
+// Past the mobile breakpoint the overlay has no reason to stay open.
+window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => {
+  if (e.matches) setMenu(false)
+})
+
 /* ─────────────────────────── cursor ─────────────────────────── */
 if (finePointer && !reduce) {
   const cursor = document.createElement('div')
