@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Скарлет — портфолио разработчика</title>
+    <meta
+      name="description"
+      content="Рашид Хаметшин (Скарлет) — разработчик полного цикла: интерфейсы, Telegram-сервисы, инфраструктура и AI-ассистенты. Портфолио с живой ASCII-сакурой."
+    />
+    <meta name="theme-color" content="#0f0a0d" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Скарлет — портфолио разработчика" />
+    <meta
+      property="og:description"
+      content="Цветёт то, что работает. Интерфейсы, боты и инфраструктура. Живая ASCII-сакура, которая отвечает на курсор."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Перейти к содержанию</a>
+
+    <canvas id="sakura" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="topbar" aria-hidden="true">
+      <span class="topbar__mark">✿ scarlet</span>
+      <span class="topbar__center">ascii sakura — calculated in your browser</span>
+      <span class="topbar__right"><span class="dot"></span><span id="fps">—</span> fps · <span id="clock">--:--:--</span></span>
+    </div>
+
+    <header class="nav">
+      <a class="nav__brand" href="#top" aria-label="Скарлет — в начало">
+        <span class="nav__bloom" aria-hidden="true">✿</span>
+        <span class="nav__name">Скарлет</span>
+      </a>
+      <nav class="nav__links" aria-label="Разделы">
+        <a href="#works" data-scramble>Работы</a>
+        <a href="#stack" data-scramble>Стек</a>
+        <a href="#approach" data-scramble>Подход</a>
+        <a href="#contact" data-scramble>Контакт</a>
+      </nav>
+      <p class="nav__status"><span class="dot dot--live"></span> открыт к проектам</p>
+    </header>
+
+    <aside class="chapters" aria-label="Навигация по главам">
+      <ol>
+        <li><a href="#top" data-chapter="top"><span>00</span><em>Цветение</em></a></li>
+        <li><a href="#approach" data-chapter="approach"><span>01</span><em>Подход</em></a></li>
+        <li><a href="#works" data-chapter="works"><span>02</span><em>Работы</em></a></li>
+        <li><a href="#stack" data-chapter="stack"><span>03</span><em>Стек</em></a></li>
+        <li><a href="#path" data-chapter="path"><span>04</span><em>Путь</em></a></li>
+        <li><a href="#contact" data-chapter="contact"><span>05</span><em>Контакт</em></a></li>
+      </ol>
+    </aside>
+
+    <main id="main">
+      <!-- ───────────────────────── 00 · HERO ───────────────────────── -->
+      <section class="hero" id="top">
+        <div class="hero__grid">
+          <div class="hero__main">
+            <p class="eyebrow reveal-up">00 — портфолио · 2026</p>
+            <h1 class="display">
+              <span class="line"><span class="line__in">Цветёт</span></span>
+              <span class="line"><span class="line__in"><em>то,</em> что</span></span>
+              <span class="line"><span class="line__in">работает.</span></span>
+            </h1>
+            <p class="hero__sub reveal-up">
+              Скарлет — Рашид Хаметшин. Биомедицинский инженер, который строит интерфейсы,
+              Telegram-сервисы и инфраструктуру под ключ. Сакура на фоне не картинка: она
+              считается в браузере и отвечает на ваш курсор.
+            </p>
+          </div>
+
+          <div class="hero__side reveal-up">
+            <dl class="meta">
+              <div>
+                <dt>Сейчас</dt>
+                <dd>Ассистент для macOS, VPN-сервис и AI-администратор для клиник.</dd>
+              </div>
+              <div>
+                <dt>Роль</dt>
+                <dd>Один человек, полный цикл: от схемы БД до кернинга.</dd>
+              </div>
+              <div>
+                <dt>База</dt>
+                <dd>Москва · 55.75° N, 37.61° E</dd>
+              </div>
+            </dl>
+            <ul class="hero__stats">
+              <li><strong>12+</strong><span>проектов</span></li>
+              <li><strong>5</strong><span>лет в коде</span></li>
+              <li><strong>1</strong><span>человек</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero__foot reveal-up">
+          <p class="hint">
+            <span class="hint__key">↳</span> двигайте курсором — поднимется ветер. клик — лепестки.
+          </p>
+          <p class="coords">55.7558 N / 37.6173 E</p>
+          <a class="scroll" href="#approach" aria-label="Листать вниз">
+            <span>листайте</span>
+            <span class="scroll__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>🌸 цветение</span><span>·</span><span>форма следует за сигналом</span><span>·</span>
+          <span>花</span><span>·</span><span>код, который цветёт</span><span>·</span>
+          <span>drifting petals</span><span>·</span><span>✿</span><span>·</span>
+        </div>
+      </div>
+
+      <!-- ───────────────────────── 01 · ПОДХОД ───────────────────────── -->
+      <section class="section approach" id="approach">
+        <header class="sec-head">
+          <p class="kicker reveal-up">01 — подход</p>
+          <h2 class="h2 reveal-up">
+            Сначала корни.<br />
+            Потом ветви.<br />
+            <em>Цветение — в конце.</em>
+          </h2>
+        </header>
+
+        <div class="approach__body">
+          <div class="approach__copy">
+            <p class="lede reveal-up">
+              Любая система — это дерево. Данные и сценарии — корни, архитектура — ствол,
+              интерфейс — цветы. Если корни гнилые, никакая анимация не спасёт.
+            </p>
+            <p class="reveal-up">
+              Поэтому я начинаю с того, что должно работать: путь пользователя, схема данных,
+              отказоустойчивость. И только потом позволяю себе красоту. В итоге сайт выглядит
+              как природа, а ведёт себя как прибор.
+            </p>
+
+            <ol class="principles">
+              <li class="reveal-up">
+                <span class="principles__num">01</span>
+                <div>
+                  <h3>Форма из сигнала</h3>
+                  <p>
+                    Интерфейс рисуется из данных, а не из макета. Сакура на фоне — дерево,
+                    которое генерируется рекурсивно и живёт в реальном времени.
+                  </p>
+                </div>
+              </li>
+              <li class="reveal-up">
+                <span class="principles__num">02</span>
+                <div>
+                  <h3>Сначала работает</h3>
+                  <p>
+                    Сценарий и надёжность — раньше анимации. Красота здесь следствие
+                    точности: ровные отступы, честные состояния, быстрый первый экран.
+                  </p>
+                </div>
+              </li>
+              <li class="reveal-up">
+                <span class="principles__num">03</span>
+                <div>
+                  <h3>Без «это не моя зона»</h3>
+                  <p>
+                    Docker, Ansible, бэкенд, типографика, деплой. Один ответственный за
+                    результат — вместо трёх подрядчиков и месяца согласований.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="specimen reveal-up" aria-label="Технические показатели сакуры">
+            <div class="specimen__head">
+              <span><span class="dot dot--live"></span> specimen / live</span>
+              <span class="specimen__id">花-001</span>
+            </div>
+            <pre class="specimen__art" id="specimen-art" aria-hidden="true"></pre>
+            <dl class="specimen__rows">
+              <div><dt>глифов</dt><dd id="m-glyphs">—</dd></div>
+              <div><dt>кадров</dt><dd id="m-fps">—</dd></div>
+              <div><dt>ветер</dt><dd id="m-wind">—</dd></div>
+              <div><dt>глубина</dt><dd id="m-depth">06</dd></div>
+            </dl>
+            <p class="specimen__note">Canvas 2D · сплайновые ветви · без картинок</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── 02 · РАБОТЫ ───────────────────────── -->
+      <section class="section works" id="works">
+        <header class="sec-head sec-head--row">
+          <div>
+            <p class="kicker reveal-up">02 — избранное</p>
+            <h2 class="h2 reveal-up">Шесть <em>вещей</em>,<br />которые я собрал</h2>
+          </div>
+          <p class="sec-head__aside reveal-up">
+            Проекты 2024—2026.<br />
+            Часть — в открытом доступе, часть — под NDA.
+          </p>
+        </header>
+
+        <div class="worklist" id="worklist">
+          <!-- rows injected by src/works.ts -->
+        </div>
+
+        <p class="works__foot reveal-up">
+          <span>Всего в работе — 12+ проектов, включая клиентские сайты и ботов.</span>
+          <a class="link-arrow" href="#contact">обсудить ваш <span aria-hidden="true">↗</span></a>
+        </p>
+      </section>
+
+      <!-- ───────────────────────── 03 · СТЕК ───────────────────────── -->
+      <section class="section stack" id="stack">
+        <header class="sec-head sec-head--row">
+          <div>
+            <p class="kicker reveal-up">03 — инструменты</p>
+            <h2 class="h2 reveal-up">Чем я <em>цвету</em></h2>
+          </div>
+          <p class="sec-head__aside reveal-up">
+            Выбор инструмента — вопрос срока и поддержки,<br />
+            а не моды.
+          </p>
+        </header>
+
+        <div class="stack__grid" id="stack-grid">
+          <!-- groups injected by src/works.ts -->
+        </div>
+      </section>
+
+      <!-- ───────────────────────── 04 · ПУТЬ ───────────────────────── -->
+      <section class="section path" id="path">
+        <header class="sec-head">
+          <p class="kicker reveal-up">04 — путь</p>
+          <h2 class="h2 reveal-up">От приборов<br />к <em>интерфейсам</em></h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="reveal-up">
+            <span class="timeline__year">2021</span>
+            <h3>Инженер-биомедик</h3>
+            <p>Университет, приборы и сигналы. Учился читать данные раньше, чем рисовать кнопки.</p>
+          </li>
+          <li class="reveal-up">
+            <span class="timeline__year">2023</span>
+            <h3>C++ и Python</h3>
+            <p>Первые автоматы, парсеры и утилиты. Понимание, что код — это инструмент, а не самоцель.</p>
+          </li>
+          <li class="reveal-up">
+            <span class="timeline__year">2024</span>
+            <h3>Telegram-сервисы</h3>
+            <p>Подписки, платежи, админки. Боты, которые приносят деньги, а не только сообщения.</p>
+          </li>
+          <li class="reveal-up">
+            <span class="timeline__year">2025</span>
+            <h3>Полный цикл</h3>
+            <p>Фронтенд, инфраструктура, деплой. Сайты с заявками в Telegram для локального бизнеса.</p>
+          </li>
+          <li class="reveal-up">
+            <span class="timeline__year">2026</span>
+            <h3>AI и моушн</h3>
+            <p>Ассистенты, которые слышат, и интерфейсы, которые чувствуют курсор.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ───────────────────────── 05 · КОНТАКТ ───────────────────────── -->
+      <section class="section contact" id="contact">
+        <p class="kicker reveal-up">05 — контакт</p>
+        <h2 class="contact__title reveal-up">
+          Есть задача,<br />
+          которая должна<br />
+          <em>цвести?</em>
+        </h2>
+        <div class="contact__body">
+          <p class="lede reveal-up">
+            Лендинг с заявками, бот с оплатой, ассистент для команды или инфраструктура
+            под ключ. Напишите — отвечу по делу, без брифа на десять страниц.
+          </p>
+          <div class="contact__actions reveal-up">
+            <a class="btn btn--primary" href="https://github.com/BruceWayneBats" target="_blank" rel="noopener">
+              <span>Открыть GitHub</span><span aria-hidden="true">↗</span>
+            </a>
+            <button class="btn btn--ghost" type="button" id="copy-handle" data-handle="@BruceWayneBats">
+              <span>Скопировать ник</span><span aria-hidden="true">⧉</span>
+            </button>
+          </div>
+          <p class="contact__note reveal-up">
+            Или найдите меня как <span class="mono">@BruceWayneBats</span> — GitHub, Telegram, всё там.
+          </p>
+        </div>
+        <p class="contact__ghost" aria-hidden="true">花</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot__row">
+        <span>© 2026 Скарлет · Рашид Хаметшин</span>
+        <span class="foot__mid">сделано вручную · vite · canvas 2d · gsap</span>
+        <span>без трекеров и аналитики</span>
+      </div>
+      <div class="foot__ascii" aria-hidden="true">
+        <pre>
+        .  *  .    ✿    .  +  .
+      *   .   ✿   .   *   .   ✿
+        .   ✿   .   *   .   .
+      ─────────────────────────
+        </pre>
+      </div>
+    </footer>
+
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader__inner">
+        <p class="loader__brand">✿ scarlet</p>
+        <p class="loader__label"><span id="loader-text">прорастает</span><span id="loader-pct">0%</span></p>
+        <div class="loader__bar"><span id="loader-fill"></span></div>
+        <p class="loader__hint">ascii sakura / 花</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
