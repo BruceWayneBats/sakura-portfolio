@@ -16,10 +16,12 @@ page.on('pageerror', (e) => problems.push(`[pageerror] ${e.message}`))
 page.on('requestfailed', (r) => problems.push(`[requestfailed] ${r.url()} ${r.failure()?.errorText}`))
 
 await page.goto(URL, { waitUntil: 'networkidle' })
-await page.waitForTimeout(1200)
+// Wait for the intro to finish instead of guessing a timeout.
+await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 12000 })
+await page.waitForTimeout(2200)
 await page.mouse.move(900, 400)
 await page.mouse.move(1100, 300, { steps: 20 })
-await page.waitForTimeout(2600)
+await page.waitForTimeout(800)
 
 const report = await page.evaluate(() => {
   const out = {}

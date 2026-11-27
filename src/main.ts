@@ -29,38 +29,49 @@ const fill = document.getElementById('loader-fill')
 const pct = document.getElementById('loader-pct')
 const loaderText = document.getElementById('loader-text')
 
+// The curtain is decorative: it must never gate the page on `load`.
+// It runs on a fixed, short budget and on font readiness, whichever is first.
+const MIN_LOADER = 760
 let progress = 0
-let loaded = document.readyState === 'complete'
-window.addEventListener('load', () => {
-  loaded = true
-})
-const startedAt = performance.now()
+let loaderDone = false
+let loading = false
 
-function tickLoader(): void {
-  const floor = Math.min(90, ((performance.now() - startedAt) / 900) * 90)
-  const ceiling = loaded ? 100 : floor
-  progress += (ceiling - progress) * 0.12
-  if (loaded && progress > 99.2) progress = 100
-  if (fill) fill.style.transform = `scaleX(${progress / 100})`
-  if (pct) pct.textContent = `${Math.round(progress)}%`
-  if (loaderText) {
-    loaderText.textContent =
-      progress < 35 ? 'прорастает' : progress < 70 ? 'распускается' : progress < 99 ? 'опадают лепестки' : 'готово'
+function beginLoader(): void {
+  if (loading || loaderDone) return
+  loading = true
+  const startedAt = performance.now()
+  const step = () => {
+    const t = Math.min(1, (performance.now() - startedAt) / MIN_LOADER)
+    const eased = 1 - Math.pow(1 - t, 2)
+    progress += (eased * 100 - progress) * 0.3
+    if (t >= 1) progress = 100
+    if (fill) fill.style.transform = `scaleX(${progress / 100})`
+    if (pct) pct.textContent = `${Math.round(progress)}%`
+    if (loaderText) {
+      loaderText.textContent = progress < 40 ? 'прорастает' : progress < 78 ? 'распускается' : 'лепестки'
+    }
+    if (progress < 99.5) requestAnimationFrame(step)
+    else window.setTimeout(finishLoader, 140)
   }
-  if (progress < 100) {
-    requestAnimationFrame(tickLoader)
-  } else {
-    window.setTimeout(finishLoader, 220)
-  }
+  requestAnimationFrame(step)
 }
-requestAnimationFrame(tickLoader)
 
 function finishLoader(): void {
-  if (!loader) return
+  if (!loader || loaderDone) return
+  loaderDone = true
   loader.classList.add('is-done')
   window.setTimeout(() => loader.remove(), 900)
   startHero()
 }
+
+if (document.fonts?.ready) {
+  document.fonts.ready.then(beginLoader).catch(beginLoader)
+  window.setTimeout(beginLoader, 900)
+} else {
+  beginLoader()
+}
+// Last-resort curtain lift.
+window.setTimeout(finishLoader, 2600)
 
 /* ─────────────────────────── sakura ─────────────────────────── */
 const canvas = document.getElementById('sakura') as HTMLCanvasElement | null
@@ -173,11 +184,6 @@ function startHero(): void {
   }
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
   tl.from(
-    '.nav, .topbar, .chapters',
-    { autoAlpha: 0, y: -14, duration: 1.1, stagger: 0.06 },
-    0.1,
-  )
-  tl.from(
     '.hero .line__in',
     { yPercent: 118, duration: 1.35, stagger: 0.1, ease: 'expo.out' },
     0.15,
@@ -191,8 +197,8 @@ function startHero(): void {
 
 // Fallback in case the loader never completes (blocked font, etc.).
 window.setTimeout(() => {
-  if (loader && !loader.classList.contains('is-done')) finishLoader()
-}, 4200)
+  if (!loaderDone) finishLoader()
+}, 3000)
 
 /* ─────────────────────────── reveals ─────────────────────────── */
 const revealEls = gsap.utils.toArray<HTMLElement>('.reveal-up')
